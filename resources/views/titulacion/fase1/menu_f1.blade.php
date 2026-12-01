@@ -90,14 +90,14 @@
                             <div class="w-10 h-10 flex-shrink-0 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
                             </div>
-                            <h3 class="text-base font-bold text-gray-900 leading-tight">Revisión / Emisión dictamen</h3>
+                            <h3 class="text-base font-bold text-gray-900 leading-tight">Invitaciones a Proyectos</h3>
                         </div>
                         <div class="pl-14 flex flex-col flex-1">
                             <p class="text-[10px] font-bold text-gray-400 mb-2">(Solo docentes autorizados)</p>
                             <span class="inline-flex items-center gap-1.5 py-0.5 px-2.5 rounded-full text-[11px] font-bold bg-red-50 text-red-600 w-fit mb-2">
                                 <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Incompleto
                             </span>
-                            <p class="text-xs text-gray-600 mb-4 flex-1">Revisa el trabajo del alumno y evalúalo.</p>
+                            <p class="text-xs text-gray-600 mb-4 flex-1">Acepta o rechaza invitaciones para dirigir o revisar proyectos.</p>
                             <a href="{{ route('titulacion.revision_dictamen') }}" class="w-full bg-[#130b2e] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#20134a] transition flex items-center justify-center gap-2">
                                 Vamos <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                             </a>

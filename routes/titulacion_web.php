@@ -17,3 +17,8 @@ use App\Http\Controllers\TitulacionController;
   Route::get('/titulacion/menu-f2', [TitulacionController::class, 'menuF2'])->name('titulacion.menu_f2');
   Route::get('/titulacion/f2/cargar-documento', [TitulacionController::class, 'cargarDocumentoF2'])->name('titulacion.cargar_documento_f2');
   Route::get('/titulacion/f2/generador', [TitulacionController::class, 'generadorF2'])->name('titulacion.generador_f2');
+  Route::get('/titulacion/f2/revision-dictamen', [TitulacionController::class, 'revisionDictamenF2'])->name('titulacion.revision_dictamen_f2');
+  Route::get('/titulacion/f2/firmas-revision', [TitulacionController::class, 'firmasRevisionF2'])->name('titulacion.firmas_revision_f2');
+  Route::get('/titulacion/f2/observaciones', [TitulacionController::class, 'observacionesF2'])->name('titulacion.observaciones_f2');
+  Route::get('/titulacion/docentes/bandeja', [TitulacionController::class, 'bandejaDocentes'])->name('titulacion.bandeja_docentes');
+  Route::get('/titulacion/gestion', [TitulacionController::class, 'menuGestion'])->name('titulacion.menu_gestion');

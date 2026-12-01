@@ -32,7 +32,7 @@
 
                         <h3 class="text-base font-bold text-gray-900 mb-2">Cargar documento final</h3>
                         <p class="text-xs text-gray-600 leading-relaxed mb-6 flex-1">
-                            Sube tu trabajo final en PDF (requiere VoBo de Director y Revisor) y espera validación.
+                            Sube tu trabajo final en PDF y solicita el visto bueno de tu Director y Revisor.
                         </p>
 
                         <a href="{{ route('titulacion.cargar_documento_f2') }}" class="w-full bg-[#130b2e] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#20134a] transition flex items-center justify-center gap-2">
@@ -54,7 +54,7 @@
 
                         <h3 class="text-base font-bold text-gray-900 mb-2">Generador de tu formato</h3>
                         <p class="text-xs text-gray-600 leading-relaxed mb-6 flex-1">
-                            Vincula a los 4 integrantes de tu sínodo y genera tu documento oficial Forma 2 (F2).
+                            Selecciona el cuerpo de sínodo asignado, valida la aceptación de los 3 sinodales y genera tu Forma 2.
                         </p>
 
                         <a href="{{ route('titulacion.generador_f2') }}" class="w-full bg-[#130b2e] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#20134a] transition flex items-center justify-center gap-2">
@@ -79,10 +79,10 @@
                             Envía tu F2 para los 4 votos aprobatorios del sínodo y las firmas administrativas finales.
                         </p>
 
-                        <button type="button" class="w-full bg-[#130b2e] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#20134a] transition flex items-center justify-center gap-2">
+                        <a href="{{ route('titulacion.firmas_revision_f2') }}" class="w-full bg-[#130b2e] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#20134a] transition flex items-center justify-center gap-2">
                             Vamos
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                        </button>
+                        </a>
                     </div>
 
                 </div>
@@ -113,7 +113,7 @@
                     </a>
 
                     <!-- Acceso 2: Observaciones para mi formato -->
-                    <a href="{{ route('titulacion.observaciones') }}" class="bg-white border-2 border-indigo-100 rounded-2xl shadow-sm hover:shadow-md hover:border-indigo-600 hover:-translate-y-0.5 transition-all p-6 flex flex-col justify-between group">
+                    <a href="{{ route('titulacion.observaciones_f2') }}" class="bg-white border-2 border-indigo-100 rounded-2xl shadow-sm hover:shadow-md hover:border-indigo-600 hover:-translate-y-0.5 transition-all p-6 flex flex-col justify-between group">
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <div class="w-12 h-12 bg-indigo-50 text-indigo-700 rounded-xl flex items-center justify-center group-hover:bg-[#130b2e] group-hover:text-white transition-colors">
@@ -160,10 +160,10 @@
                         </p>
                     </div>
 
-                    <button type="button" class="w-full bg-[#130b2e] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#20134a] transition flex items-center justify-center gap-2">
+                    <a href="{{ route('titulacion.revision_dictamen_f2') }}" class="w-full bg-[#130b2e] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#20134a] transition flex items-center justify-center gap-2">
                         Vamos
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                    </button>
+                    </a>
                 </div>
 
             </div>

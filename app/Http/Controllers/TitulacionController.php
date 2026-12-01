@@ -6,71 +6,97 @@ use Illuminate\Http\Request;
 
 class TitulacionController extends Controller
 {
-    // Método que ya tenías para el dashboard principal
+    // ================= GENERAL / TRANSVERSAL =================
     public function index()
     {
         return view('dashboard');
     }
 
-    // NUEVO MÉTODO para la vista de Requisitos Previos
     public function requisitos()
     {
-        return view('titulacion.requisitos');
+        return view('titulacion.general.requisitos');
     }
-    //Metodo para editar Documentacion
+
     public function editarDocumentacion()
     {
-        return view('titulacion.editar_documentacion');
+        return view('titulacion.general.editar_documentacion');
     }
+
+    public function buscadorDocentes()
+    {
+        return view('titulacion.general.buscador_docentes');
+    }
+
+    // ================= FASE I (FORMATO 1) =================
     public function menuF1()
     {
-        return view('titulacion.menu_f1');
+        return view('titulacion.fase1.menu_f1');
     }
-    // NUEVO: Vista de Selección de Modalidad
+
     public function seleccionarModalidad()
     {
-        return view('titulacion.seleccionar_modalidad');
+        return view('titulacion.fase1.seleccionar_modalidad');
     }
 
-    // NUEVO: Vista del Formulario de Registro F1
     public function registrarF1()
     {
-        return view('titulacion.registrar_f1');
+        return view('titulacion.fase1.registrar_f1');
     }
-    public function buscadorDocentes()
-{
-    return view('titulacion.buscador_docentes');
-}
-// NUEVO: Vista de Firmas y Revisión
+
     public function firmasRevision()
     {
-        return view('titulacion.firmas_revision');
+        return view('titulacion.fase1.firmas_revision');
     }
-    // NUEVO: Vista de Observaciones
-    public function verObservaciones()
+
+    public function observaciones()
     {
-        return view('titulacion.observaciones');
+        return view('titulacion.fase1.observaciones');
     }
-    // Vista de Revisión y Emisión de Dictamen (Docentes / Comité)
-    public function revisionDictamen()
-    {
-        return view('titulacion.revision_dictamen');
-    }
-    // Vista principal del Menú Carga de F2
+
+    // ================= FASE II (FORMATO 2) =================
     public function menuF2()
     {
-        return view('titulacion.menu_f2');
+        return view('titulacion.fase2.menu_f2');
     }
 
-    // Fase II - Paso 1: Carga de Documento Final y Validación de VoBo
     public function cargarDocumentoF2()
     {
-        return view('titulacion.cargar_documento_f2');
-    }
-    // Fase II - Paso 2: Vinculación de Sínodo y Generador de Formato F2
-    public function generadorF2()
-    {
-        return view('titulacion.generador_f2');
+        return view('titulacion.fase2.cargar_documento_f2');
     }
 
+    public function generadorF2()
+    {
+        return view('titulacion.fase2.generador_f2');
+    }
+
+    public function firmasRevisionF2()
+    {
+        return view('titulacion.fase2.firmas_revision_f2');
+    }
+
+    public function observacionesF2()
+    {
+        return view('titulacion.fase2.observaciones_f2');
+    }
+
+    // ================= PANEL DOCENTES / SÍNODO =================
+    public function bandejaDocentes()
+    {
+        return view('titulacion.docentes.bandeja_docentes');
+    }
+
+    public function revisionDictamen()
+    {
+        return view('titulacion.docentes.revision_dictamen');
+    }
+
+    public function revisionDictamenF2()
+    {
+        return view('titulacion.docentes.revision_dictamen_f2');
+    }
+    // ================= GESTIÓN DE PROYECTO =================
+    public function menuGestion()
+    {
+        return view('titulacion.gestion.menu_gestion');
+    }
 }

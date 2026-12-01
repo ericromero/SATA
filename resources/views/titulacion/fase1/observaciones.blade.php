@@ -111,7 +111,7 @@
                             <span x-show="archivoNombre" style="display: none;" class="text-indigo-700 text-sm font-bold" x-text="'Listo para enviar: ' + archivoNombre"></span>
                             <span x-show="archivoNombre" style="display: none;" class="text-gray-500 text-xs mt-1 underline">Clic para cambiar archivo</span>
                         </div>
-                        
+            
                         <div class="flex justify-end">
                             <button @click="enviarCorreccion" :disabled="procesando" class="bg-[#10b981] text-white px-8 py-3 rounded-lg text-sm font-bold shadow-md hover:bg-[#059669] transition flex items-center gap-2" :class="{'opacity-75 cursor-not-allowed': procesando}">
                                 
