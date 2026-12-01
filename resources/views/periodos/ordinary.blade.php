@@ -1,9 +1,9 @@
 <x-layouts.app>
     <div class="py-12" x-data="{
         fechaInicio: '',
-        horaInicio: '',
+        horaInicio: '00:05',
         fechaCierre: '',
-        horaCierre: '',
+        horaCierre: '23:55',
         error: '',
         guardado: false,
         validar() {
@@ -76,7 +76,7 @@
                             <label for="hora_inicio" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                 Hora Inicio
                             </label>
-                            <input type="time" id="hora_inicio" name="hora_inicio" step="1" x-model="horaInicio" :disabled="guardado"
+                            <input type="time" id="hora_inicio" name="hora_inicio" x-model="horaInicio" :disabled="guardado"
                                    class="block w-full rounded-md border-gray-300 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition">
                         </div>
 
@@ -94,7 +94,7 @@
                             <label for="hora_cierre" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                 Hora Cierre
                             </label>
-                            <input type="time" id="hora_cierre" name="hora_cierre" step="1" x-model="horaCierre" :disabled="guardado"
+                            <input type="time" id="hora_cierre" name="hora_cierre" x-model="horaCierre" :disabled="guardado"
                                    class="block w-full rounded-md border-gray-300 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white shadow-sm focus:border-indigo-500 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition">
                         </div>
 

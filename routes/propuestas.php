@@ -1,15 +1,17 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PeriodController;
+use App\Http\Controllers\AcademicController;
 
 Route::middleware(['auth'])->group(function () {
     
-    // 1. Vista Coordinador (Crea propuestas iniciales)
+    // 1. Vista Secretario Técnico (Crea propuestas iniciales)
     Route::get('/propuestas/crear', function () {
         return view('propuestas.create');
     })->name('proposals.create');
 
-    // 2. Vista Coordinador (Bandeja para revisar cancelaciones y modificaciones)
+    // 2. Vista Secretario Técnico (Bandeja para revisar cancelaciones y modificaciones)
     Route::get('/revision', function () { 
         return view('propuestas.review'); 
     })->name('proposals.review');
@@ -19,11 +21,16 @@ Route::middleware(['auth'])->group(function () {
         return view('propuestas.my_proposals');
     })->name('proposals.my_proposals');
 
-    // Rutas pendientes (Las dejamos apuntando al dashboard temporalmente para evitar errores)
+    // 4. Periodos Ordinarios y Extraordinarios
+    Route::get('/periodos/ordinarios', [PeriodController::class, 'ordinary'])->name('periods.ordinary');
+    Route::post('/periodos/ordinarios', [PeriodController::class, 'storeOrdinary'])->name('periods.ordinary.store');
+
+    Route::get('/periodos/extraordinarios', [PeriodController::class, 'extraordinary'])->name('periods.extraordinary');
+    Route::post('/periodos/extraordinarios', [PeriodController::class, 'storeExtraordinary'])->name('periods.extraordinary.store');
+
+    // 5. Gestión de Plantilla
+    Route::get('/plantilla', [AcademicController::class, 'index'])->name('academics.index');
+
+    // Ruta pendiente
     Route::get('/periodos', function () { return view('dashboard'); })->name('periods.index');
-    Route::get('/plantilla', function () { return view('dashboard'); })->name('academics.index');
-    // Rutas de extraordinarios
-    Route::get('/periodos/ordinarios', function () { return view('periodos.ordinary'); })->name('periods.ordinary');
-    Route::get('/periodos/extraordinarios', function () { return view('periodos.extraordinary'); })->name('periods.extraordinary');    
-    Route::get('/plantilla', function () { return view('dashboard'); })->name('academics.index');
 });

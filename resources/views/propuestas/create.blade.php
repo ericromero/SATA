@@ -1,12 +1,12 @@
 <x-layouts.app>
-    <div class="py-12" x-data="{ metodo: 'historial', paso: 1 }">
+    <div class="py-12" x-data="{ metodo: 'historial', paso: 1, semestreSeleccionado: '', errorSemestre: false }">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-neutral-800 overflow-hidden shadow-sm sm:rounded-xl p-8 border border-neutral-200 dark:border-neutral-700">
                 
                 <div class="mb-6 border-b border-gray-200 dark:border-neutral-700 pb-4 flex justify-between items-end">
                     <div>
                         <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Registro de Propuestas (Secretario Técnico)</h2>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">Importa las materias del semestre anterior o registra nuevas de forma individual.</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Importa las materias de un semestre anterior o registra nuevas de forma individual.</p>
                     </div>
                 </div>
 
@@ -30,13 +30,31 @@
                         <div class="mx-auto w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-full flex items-center justify-center mb-4">
                             <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                         </div>
-                        <h4 class="text-lg font-bold text-blue-900 dark:text-blue-300 mb-2">Recuperar Materias del Semestre Anterior</h4>
+                        <h4 class="text-lg font-bold text-blue-900 dark:text-blue-300 mb-2">Recuperar Historial de Materias</h4>
                         <p class="text-sm text-blue-700 dark:text-blue-400 max-w-lg mx-auto">
-                            El sistema buscará todas las asignaturas impartidas en el ciclo anterior para tu área. Podrás revisar la lista y cambiar a los docentes titulares antes de enviar las propuestas definitivas.
+                            Selecciona el semestre del cual deseas recuperar las asignaturas impartidas en tu área. Podrás revisar la lista y cambiar a los docentes titulares antes de enviar las propuestas definitivas.
                         </p>
+
+                        <!-- Selector de Semestre -->
+                        <div class="mt-6 max-w-xs mx-auto text-left">
+                            <label for="semestre_origen" class="block text-xs font-semibold uppercase tracking-wider text-blue-800 dark:text-blue-300 mb-2">
+                                Semestre de origen
+                            </label>
+                            <select id="semestre_origen" x-model="semestreSeleccionado" @change="errorSemestre = false"
+                                    class="block w-full rounded-md border-blue-200 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <option value="">Selecciona un semestre...</option>
+                                <option value="2026-2">Semestre 2026-2</option>
+                                <option value="2026-1">Semestre 2026-1</option>
+                                <option value="2025-2">Semestre 2025-2</option>
+                                <option value="2025-1">Semestre 2025-1</option>
+                            </select>
+                            <p x-show="errorSemestre" style="display: none;" class="mt-2 text-xs text-red-600 dark:text-red-400 font-medium">
+                                Por favor selecciona un semestre antes de extraer los datos.
+                            </p>
+                        </div>
                         
                         <div class="mt-6">
-                            <button @click="paso = 2" type="button" class="inline-flex items-center px-6 py-3 bg-indigo-600 border border-transparent rounded-md font-semibold text-sm text-white hover:bg-indigo-700 shadow-sm transition">
+                            <button @click="if(!semestreSeleccionado) { errorSemestre = true; } else { errorSemestre = false; paso = 2; }" type="button" class="inline-flex items-center px-6 py-3 bg-indigo-600 border border-transparent rounded-md font-semibold text-sm text-white hover:bg-indigo-700 shadow-sm transition">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                                 Extraer datos de la Base de Datos
                             </button>
@@ -49,9 +67,11 @@
                     <div class="flex justify-between items-center bg-green-50 dark:bg-green-900/20 p-4 rounded-lg border border-green-200 dark:border-green-800">
                         <div class="flex items-center gap-2 text-green-800 dark:text-green-300">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                            <span class="font-semibold text-sm">Datos recuperados con éxito. Se encontraron 45 materias del semestre pasado.</span>
+                            <span class="font-semibold text-sm">
+                                Datos recuperados con éxito. Se encontraron 45 materias del semestre <span x-text="semestreSeleccionado"></span>.
+                            </span>
                         </div>
-                        <button @click="paso = 1" class="text-xs text-green-700 hover:underline font-medium">Volver a extraer</button>
+                        <button @click="paso = 1" class="text-xs text-green-700 dark:text-green-400 hover:underline font-medium">Elegir otro semestre</button>
                     </div>
 
                     <p class="text-sm text-gray-600 dark:text-gray-400 font-medium">Revisa las asignaciones. Selecciona un nuevo docente titular si es necesario antes de enviar las propuestas:</p>
@@ -66,22 +86,18 @@
                                 </tr>
                             </thead>
                             <tbody class="bg-white dark:bg-neutral-800 divide-y divide-gray-200 dark:divide-neutral-700">
-    
+                                
                                 <!-- Fila 1 -->
                                 <tr x-data="{ editar: false, docenteAsignado: 'Mtra. Ana Gómez (Anterior)' }">
                                     <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900 dark:text-white font-medium">Psicología I (Gpo: 1101)</td>
                                     <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">Lu-Mi 10:00-12:00 | A301</td>
                                     <td class="px-4 py-3 whitespace-nowrap">
-                                        
-                                        <!-- Vista normal (Texto fijo + botón) -->
                                         <div x-show="!editar" class="flex items-center justify-between">
                                             <span class="text-sm font-medium text-gray-700 dark:text-gray-300" x-text="docenteAsignado"></span>
                                             <button @click="editar = true" type="button" class="text-xs text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 font-semibold underline ml-4 transition">
                                                 Cambiar docente
                                             </button>
                                         </div>
-                                        
-                                        <!-- Vista de edición (Cuadro de diálogo inline) -->
                                         <div x-show="editar" style="display: none;" class="flex items-center gap-2">
                                             <select x-model="docenteAsignado" class="block w-full text-sm rounded-md border-gray-300 dark:border-neutral-700 dark:bg-neutral-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                                                 <option value="Mtra. Ana Gómez (Anterior)">Mtra. Ana Gómez (Anterior)</option>
@@ -95,25 +111,20 @@
                                                 Cancelar
                                             </button>
                                         </div>
-                            
                                     </td>
                                 </tr>
-                            
+
                                 <!-- Fila 2 -->
                                 <tr x-data="{ editar: false, docenteAsignado: 'Dr. Juan Pérez (Anterior)' }">
                                     <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-900 dark:text-white font-medium">Psicología II (Gpo: 1102)</td>
                                     <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">Ma-Ju 08:00-10:00 | B102</td>
                                     <td class="px-4 py-3 whitespace-nowrap">
-                                        
-                                        <!-- Vista normal (Texto fijo + botón) -->
                                         <div x-show="!editar" class="flex items-center justify-between">
                                             <span class="text-sm font-medium text-gray-700 dark:text-gray-300" x-text="docenteAsignado"></span>
                                             <button @click="editar = true" type="button" class="text-xs text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 font-semibold underline ml-4 transition">
                                                 Cambiar docente
                                             </button>
                                         </div>
-                                        
-                                        <!-- Vista de edición (Cuadro de diálogo inline) -->
                                         <div x-show="editar" style="display: none;" class="flex items-center gap-2">
                                             <select x-model="docenteAsignado" class="block w-full text-sm rounded-md border-gray-300 dark:border-neutral-700 dark:bg-neutral-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                                                 <option value="Dr. Juan Pérez (Anterior)">Dr. Juan Pérez (Anterior)</option>
@@ -127,10 +138,9 @@
                                                 Cancelar
                                             </button>
                                         </div>
-                            
                                     </td>
                                 </tr>
-                            
+
                             </tbody>
                         </table>
                     </div>
