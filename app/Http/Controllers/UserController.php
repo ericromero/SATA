@@ -291,4 +291,74 @@ class UserController extends Controller
 
         return redirect('/usuarios/consultar-academicos')->with('success', 'Docente eliminado correctamente.');
     }
+
+
+    public function indexIntegrarUsuarios()
+    {
+        // Obtenemos los IDs de los usuarios que ya son académicos activos
+        $academicosIds = Academic::pluck('user_id');
+
+        // Traemos a los alumnos que aún NO están registrados como académicos
+        $alumnos = Student::with('user')
+            ->whereNotIn('user_id', $academicosIds)
+            ->get();
+
+        return view('usuarios.integrar-usuarios', compact('alumnos'));
+    }
+
+    public function createIntegrarUsuario($user_id)
+    {
+        $alumno = Student::with('user')->where('user_id', $user_id)->firstOrFail();
+
+        return view('usuarios.integrar-usuario-form', compact('alumno'));
+    }
+
+    public function storeIntegrarUsuario(Request $request, $user_id)
+    {
+        $alumno = Student::with('user')->where('user_id', $user_id)->firstOrFail();
+
+        $request->validate([
+            'RFC' => 'required|string|size:13|unique:academics,RFC',
+            'employe_number' => 'nullable|string|max:10|unique:academics,employe_number',
+            'areas' => 'required|array|min:1',
+            'areas.*' => 'exists:units,id',
+            'roles_area' => 'array',
+        ], [
+            'RFC.required' => 'El RFC es obligatorio.',
+            'RFC.size' => 'El RFC debe tener exactamente 13 caracteres.',
+            'RFC.unique' => 'Este RFC ya está registrado en el sistema.',
+            'employe_number.max' => 'El número de empleado no puede tener más de 10 caracteres.',
+            'employe_number.unique' => 'Este número de empleado ya existe.',
+            'areas.required' => 'Debes seleccionar al menos un área (SUA o Escolarizado).',
+        ]);
+
+        // Validación manual: cada área marcada debe tener su rol seleccionado
+        if ($request->has('areas')) {
+            foreach ($request->areas as $unitId) {
+                if (empty($request->roles_area[$unitId])) {
+                    return back()->withErrors(['roles_area' => 'Debes seleccionar un rol para cada área que hayas marcado.'])->withInput();
+                }
+            }
+        }
+
+        DB::transaction(function () use ($request, $alumno) {
+            Academic::create([
+                'user_id' => $alumno->user_id,
+                'employe_number' => $request->employe_number,
+                'RFC' => strtoupper($request->RFC),
+            ]);
+
+            foreach ($request->areas as $unitId) {
+                DB::table('unit_role_user')->insert([
+                    'user_id' => $alumno->user_id,
+                    'role_id' => $request->roles_area[$unitId],
+                    'unit_id' => $unitId,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        });
+
+        return redirect('/usuarios/consultar-academicos')->with('success', 'Usuario integrado como académico correctamente.');
+    }
 }

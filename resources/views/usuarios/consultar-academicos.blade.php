@@ -18,9 +18,9 @@
                 Alta Docentes
             </a>
             
-            <button style="border: 1px solid #ccc; padding: 5px 10px; background-color: #f9f9f9; font-size: 14px; margin-right: 5px; cursor: pointer;">
+            <a href="/usuarios/integrar-usuarios" style="text-decoration: none; color: black; border: 1px solid #ccc; padding: 5px 10px; background-color: #f9f9f9; font-size: 14px; margin-right: 5px;">
                 Integrar usuario
-            </button>
+            </a>
             
             <input type="text" placeholder="Ingrese algún dato" style="border: 1px solid #ccc; padding: 5px; width: 250px; font-size: 14px; margin-right: 5px;">
             

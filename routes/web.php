@@ -51,4 +51,8 @@ Route::get('/usuarios/docentes/{user_id}/editar', [UserController::class, 'editD
 Route::put('/usuarios/docentes/{user_id}', [UserController::class, 'updateDocente']);
 Route::delete('/usuarios/docentes/{user_id}', [UserController::class, 'destroyDocente']);
 
+Route::get('/usuarios/integrar-usuarios', [UserController::class, 'indexIntegrarUsuarios']);
+Route::get('/usuarios/integrar-usuarios/{user_id}', [UserController::class, 'createIntegrarUsuario']);
+Route::post('/usuarios/integrar-usuarios/{user_id}', [UserController::class, 'storeIntegrarUsuario']);
+
 require __DIR__.'/auth.php';
